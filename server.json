@@ -1,0 +1,61 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.clearprose/clearprose",
+  "title": "ClearProse Fact-Locked Prose Rewriter & AI Detector",
+  "description": "Zero-signup paragraph AI & spinner detection + 5-pass fact-locked prose rewriting ($0 pro bono).",
+  "websiteUrl": "https://clearprose.ai/developers",
+  "version": "1.1.0",
+  "repository": {
+    "url": "https://github.com/crazyleg/clearprose-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://clearprose.ai/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://clearprose.ai/icon-400.png",
+      "mimeType": "image/png",
+      "sizes": ["400x400"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://clearprose.ai/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {CLEARPROSE_API_KEY}",
+          "description": "Optional ClearProse API key (omit to self-provision 100 free credits via provision_agent_key)",
+          "isRequired": false,
+          "isSecret": true,
+          "variables": {
+            "CLEARPROSE_API_KEY": {
+              "description": "Optional cp_live_... API key (leave empty to let your agent mint a free temporary key)",
+              "isRequired": false,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "categories": ["writing", "productivity", "content", "verification"],
+      "tags": [
+        "writing",
+        "humanizer",
+        "ai-detector",
+        "prose",
+        "fact-preservation",
+        "editorial",
+        "zero-signup",
+        "free"
+      ]
+    }
+  }
+}

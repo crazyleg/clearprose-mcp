@@ -1,0 +1,57 @@
+{
+  "name": "clearprose-mcp",
+  "version": "1.1.0",
+  "description": "Zero-signup ClearProse MCP Server (Remote Streamable HTTP + zero-dep stdio bridge) for dual-head paragraph AI & synonym-spinner detection and 5-pass fact-locked prose rewriting ($0 pro bono).",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://clearprose.ai/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/crazyleg/clearprose-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/crazyleg/clearprose-mcp/issues",
+    "email": "contact@clearprose.ai"
+  },
+  "author": "ClearProse <contact@clearprose.ai> (https://clearprose.ai)",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "clearprose-mcp": "./bin/clearprose-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "assets/",
+    "skills/",
+    ".cursor-plugin/",
+    ".mcp.json",
+    "server.json",
+    "gemini-extension.json",
+    "GEMINI.md",
+    "glama.json",
+    "smithery.yaml",
+    "llms-install.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/clearprose-mcp.mjs",
+    "test": "node --test ./test/bridge.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "clearprose",
+    "ai-detector",
+    "paraphraser-detector",
+    "humanizer",
+    "prose-rewriter",
+    "fact-preservation",
+    "writing",
+    "claude-code",
+    "cursor",
+    "gemini-cli-extension"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "clearprose",
+  "displayName": "ClearProse Fact-Locked Prose Rewriter & AI Detector",
+  "description": "Zero-signup paragraph AI & synonym-spinner detection plus 5-pass fact-locked prose rewriting preserving numbers, dates, names, narrator POV, and direct quotes ($0 pro bono).",
+  "version": "1.1.0",
+  "publisher": "clearprose",
+  "author": {
+    "name": "ClearProse",
+    "email": "contact@clearprose.ai",
+    "url": "https://clearprose.ai"
+  },
+  "homepage": "https://clearprose.ai/developers",
+  "repository": "https://github.com/crazyleg/clearprose-mcp",
+  "license": "MIT",
+  "keywords": [
+    "cursor",
+    "plugin",
+    "mcp",
+    "writing",
+    "humanizer",
+    "ai-detector",
+    "prose",
+    "fact-preservation"
+  ],
+  "category": "Productivity"
+}

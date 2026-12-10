@@ -1,0 +1,14 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      clearproseApiKey:
+        type: string
+        description: Optional ClearProse API key starting with cp_live_ (omit to let your agent self-provision 100 free credits via provision_agent_key).
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['./bin/clearprose-mcp.mjs'],
+      env: config && config.clearproseApiKey ? { CLEARPROSE_API_KEY: config.clearproseApiKey } : {}
+    })
