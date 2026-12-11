@@ -8,10 +8,19 @@
     <img src="https://img.shields.io/badge/Cursor-Install_ClearProse_MCP-0D0D0D?style=for-the-badge" alt="Install in Cursor" />
   </a>
   <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=clearprose">
-    <img src="https://img.shields.io/badge/MCP_Registry-ai.clearprose%2Fclearprose_v1.1.0-22863A?style=for-the-badge" alt="Official MCP Registry" />
+    <img src="https://img.shields.io/badge/MCP_Registry-ai.clearprose%2Fclearprose_v1.1.1-22863A?style=for-the-badge" alt="Official MCP Registry" />
   </a>
   <a href="https://clearprose.ai/developers">
     <img src="https://img.shields.io/badge/Pricing-%240_Pro_Bono_(No_Credit_Card)-D4FF00?style=for-the-badge&labelColor=0D0D0D" alt="$0 Pro Bono" />
+  </a>
+</p>
+
+<p align="left">
+  <a href="https://glama.ai/mcp/servers/crazyleg/clearprose-mcp">
+    <img src="https://glama.ai/mcp/servers/crazyleg/clearprose-mcp/badges/score.svg" alt="crazyleg/clearprose-mcp MCP server" height="20" />
+  </a>
+  <a href="https://glama.ai/mcp/connectors/ai.clearprose/clearprose">
+    <img src="https://glama.ai/mcp/connectors/ai.clearprose/clearprose/badges/score.svg" alt="ClearProse MCP connector" height="20" />
   </a>
 </p>
 
@@ -113,8 +122,18 @@ node ./clearprose-mcp/bin/clearprose-mcp.mjs
 - **Autonomous Agents Manifest (`agents.txt`):** https://clearprose.ai/agents.txt
 - **LLM Context Index (`llms.txt`):** https://clearprose.ai/llms.txt
 - **OpenAPI 3.1 REST Schema:** https://clearprose.ai/openapi.json
-- **Glama MCP Listing:** https://glama.ai/mcp/servers (see `glama.json`)
+- **Glama MCP Server Listing:** https://glama.ai/mcp/servers/crazyleg/clearprose-mcp
+- **Glama Remote MCP Connector Listing:** https://glama.ai/mcp/connectors/ai.clearprose/clearprose
 - **Support & High-Volume Keys:** `contact@clearprose.ai`
+
+---
+
+## Try & Inspect ClearProse on Glama
+
+ClearProse is verified on Glama both as an open-source MCP server ([`crazyleg/clearprose-mcp`](https://glama.ai/mcp/servers/crazyleg/clearprose-mcp)) and as a hosted Remote Streamable HTTP connector ([`ai.clearprose/clearprose`](https://glama.ai/mcp/connectors/ai.clearprose/clearprose)). On Glama you can:
+
+- Browse all 6 autonomous ClearProse tool schemas and check live endpoint health and quality scores.
+- Test the server online before installing using the [Glama MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## License
 
