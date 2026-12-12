@@ -1,0 +1,252 @@
+{
+  "name": "ClearProse Substack & Newsletter Fact-Locked Editorial Rewrite",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "clearprose-substack-rewrite",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "b1f4c7a0-1001-4c9a-9f11-000000000001",
+      "name": "Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "clearprose-substack-rewrite"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-env-key",
+              "leftValue": "={{ $env.CLEARPROSE_API_KEY ?? '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1f4c7a0-1002-4c9a-9f11-000000000002",
+      "name": "Check CLEARPROSE_API_KEY Env",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "assign-env-api-key",
+              "name": "api_key",
+              "value": "={{ $env.CLEARPROSE_API_KEY }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1f4c7a0-1003-4c9a-9f11-000000000003",
+      "name": "Use Env API Key",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        680,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://clearprose.ai/v1/keys/temporary",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"agent_name\": \"n8n-newsletter-pipeline\",\n  \"use_case\": \"Substack newsletter fact-locked polish\"\n}",
+        "options": {}
+      },
+      "id": "b1f4c7a0-1004-4c9a-9f11-000000000004",
+      "name": "Provision Key",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://clearprose.ai/v1/rewrite",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.api_key }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: ($node['Trigger'].json.body?.draft_markdown ?? $node['Trigger'].json.draft_markdown ?? 'In today\\'s rapidly evolving AI landscape, our Q4 Substack subscriber base grew 42.8% to 18,450 readers with $9,200 in recurring pledges.'), mode: 'k4', pass: ($node['Trigger'].json.body?.pass ?? $node['Trigger'].json.pass ?? 'deep'), register: ($node['Trigger'].json.body?.voice ?? $node['Trigger'].json.voice ?? 'editorial'), voice: ($node['Trigger'].json.body?.voice ?? $node['Trigger'].json.voice ?? 'editorial') }) }}",
+        "options": {}
+      },
+      "id": "b1f4c7a0-1005-4c9a-9f11-000000000005",
+      "name": "Fact-Locked Rewrite",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "out-rewritten-text",
+              "name": "rewrittenText",
+              "value": "={{ $json.rewrittenText }}",
+              "type": "string"
+            },
+            {
+              "id": "out-verified-facts",
+              "name": "verifiedFacts",
+              "value": "={{ $json.verifiedFacts }}",
+              "type": "array"
+            },
+            {
+              "id": "out-after-ai-prob",
+              "name": "afterAiProbability",
+              "value": "={{ $json.afterAiProbability }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b1f4c7a0-1006-4c9a-9f11-000000000006",
+      "name": "Output",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1160,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check CLEARPROSE_API_KEY Env",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check CLEARPROSE_API_KEY Env": {
+      "main": [
+        [
+          {
+            "node": "Use Env API Key",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Provision Key",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use Env API Key": {
+      "main": [
+        [
+          {
+            "node": "Fact-Locked Rewrite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Provision Key": {
+      "main": [
+        [
+          {
+            "node": "Fact-Locked Rewrite",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fact-Locked Rewrite": {
+      "main": [
+        [
+          {
+            "node": "Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {
+    "Trigger": [
+      {
+        "json": {
+          "draft_markdown": "In today's rapidly evolving AI landscape, it is worth noting that our Q4 Substack subscriber base delved into new verticals, growing 42.8% to 18,450 readers and generating $9,200 in recurring pledges.",
+          "pass": "deep",
+          "voice": "editorial"
+        }
+      }
+    ]
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [
+    {
+      "name": "substack"
+    },
+    {
+      "name": "newsletter"
+    },
+    {
+      "name": "clearprose"
+    }
+  ]
+}

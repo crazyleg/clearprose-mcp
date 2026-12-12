@@ -97,6 +97,11 @@ git clone https://github.com/crazyleg/clearprose-mcp.git
 node ./clearprose-mcp/bin/clearprose-mcp.mjs
 ```
 
+### n8n Substack & Newsletter Workflow (1-Click JSON Import)
+Import [`examples/n8n-substack-fact-locked-rewrite.json`](./examples/n8n-substack-fact-locked-rewrite.json) in n8n (**Workflows -> Import from File / URL**) to polish `{ "draft_markdown", "pass": "deep", "voice": "editorial" }` drafts before publishing.
+If `CLEARPROSE_API_KEY` is not set in your n8n environment, the workflow self-provisions a free `100`-credit `cp_live_...` key via `POST https://clearprose.ai/v1/keys/temporary` with zero human sign-up.
+It runs `POST https://clearprose.ai/v1/rewrite` (`mode: "k4"`) and outputs `rewrittenText`, `verifiedFacts`, and `afterAiProbability` ready to pipe into `n8n-nodes-substack` or Markdown export.
+
 ---
 
 ## Available MCP Tools (6 Autonomous Tools)
