@@ -26,7 +26,7 @@ ClearProse is a 100% free pro bono editorial prose rewriter and dual-head paragr
 
 ```markdown
 - [ClearProse](https://clearprose.ai/developers) (`https://clearprose.ai/mcp`)
-  [![ClearProse MCP](https://glama.ai/mcp/connectors/clearprose/clearprose/badge.svg)](https://glama.ai/mcp/connectors/clearprose/clearprose)
+  [![ClearProse MCP](https://glama.ai/mcp/connectors/ai.clearprose/clearprose/badges/score.svg)](https://glama.ai/mcp/connectors/ai.clearprose/clearprose)
   🔓 - Paragraph AI and spinner detection plus 5-pass fact-locked prose rewriting with zero-signup key provisioning.
 ```
 

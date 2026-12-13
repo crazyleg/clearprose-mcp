@@ -1,6 +1,6 @@
 {
   "name": "clearprose-mcp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Zero-signup ClearProse MCP Server (Remote Streamable HTTP + zero-dep stdio bridge) for dual-head paragraph AI & synonym-spinner detection and 5-pass fact-locked prose rewriting ($0 pro bono).",
   "license": "MIT",
   "type": "module",
