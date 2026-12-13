@@ -1,0 +1,46 @@
+name: ClearProse MCP CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  ci:
+    name: Validate Manifests & Test stdio Bridge
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate JSON manifests & n8n workflow templates
+        run: |
+          node -e '
+            const fs = require("fs");
+            const files = [
+              "package.json",
+              "server.json",
+              ".mcp.json",
+              "glama.json",
+              "lhm.plugin.json",
+              "gemini-extension.json",
+              ".cursor-plugin/plugin.json",
+              "examples/n8n-substack-fact-locked-rewrite.json"
+            ];
+            for (const f of files) {
+              JSON.parse(fs.readFileSync(f, "utf8"));
+              console.log("Valid JSON:", f);
+            }
+          '
+
+      - name: Run stdio bridge integration tests
+        run: npm test
