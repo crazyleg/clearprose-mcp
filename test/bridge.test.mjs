@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -138,4 +139,25 @@ test('clearprose-mcp stdio bridge preserves Mcp-Session-Id for zero-signup provi
   } finally {
     await new Promise((resolve) => mockRemote.close(resolve));
   }
+});
+
+test('clearprose-mcp/lhm.plugin.json rewrite_prose outputSchema documents k4 candidates and single-call selection', async () => {
+  const lhmRaw = await fs.readFile(path.resolve(__dirname, '../lhm.plugin.json'), 'utf8');
+  const lhm = JSON.parse(lhmRaw);
+  const rwTool = lhm.tools.find((t) => t.name === 'rewrite_prose');
+  assert.ok(rwTool);
+  assert.match(rwTool.description, /candidates/);
+  assert.match(rwTool.description, /calling rewrite_prose twice/i);
+  assert.match(rwTool.inputSchema.properties.mode.description, /candidates/);
+  assert.match(rwTool.inputSchema.properties.mode.description, /call rewrite_prose twice/i);
+
+  const candSchema = rwTool.outputSchema?.properties?.candidates;
+  assert.equal(candSchema?.type, 'array');
+  assert.deepEqual(
+    [...(candSchema.items.required || [])].sort(),
+    ['aiRisk', 'lockPassed', 'selected', 'slot', 'text', 'tier']
+  );
+  assert.equal(candSchema.items.additionalProperties, false);
+  assert.equal(lhmRaw.includes('\u2014'), false);
+  assert.equal(lhmRaw.includes(' \u2013 '), false);
 });

@@ -112,10 +112,19 @@ It runs `POST https://clearprose.ai/v1/rewrite` (`mode: "k4"`) and outputs `rewr
 | :--- | :--- | :--- | :--- |
 | `provision_agent_key` | **No** | `0` credits | Mints a temporary `cp_live_...` key with **100 free credits (~50,000 words)** and binds the active MCP session automatically. |
 | `detect_ai_text` | Auto-session, `api_key` arg, or Bearer | `1` cr / 1,000w | Dual-head paragraph-by-paragraph AI (`aiProbability`) and synonym-spinner (`humanizerScore`) detector with cliche & fact extraction, plus Apps SDK X-Ray widget (`ui://clearprose/detect-widget.html`). |
-| `rewrite_prose` | Auto-session, `api_key` arg, or Bearer | `1` cr (`k1`) or `2` cr (`k4`) / 500w | Rewrites English drafts (minimum 15 words; non-English input rejected with `-32602` / `unsupported_language` and `0` credits charged) across 5 passes (`light`, `clear`, `natural`, `deep`, `bold`) and 5 registers with numbers, dates, names, narrator POV, and quotes locked + free `0`-credit post-rewrite AI verification, plus Apps SDK Rewriter widget (`ui://clearprose/rewrite-widget.html`). |
+| `rewrite_prose` | Auto-session, `api_key` arg, or Bearer | `1` cr (`k1`) or `2` cr (`k4`) / 500w | Rewrites English drafts (minimum 15 words; non-English input rejected with `-32602` / `unsupported_language` and `0` credits charged) across 5 passes (`light`, `clear`, `natural`, `deep`, `bold`) and 5 registers with numbers, dates, names, narrator POV, and quotes locked + free `0`-credit post-rewrite AI verification. In `mode="k4"`, returns both `rewrittenText` and deduplicated lock-passing `candidates` in one call, plus Apps SDK Rewriter widget (`ui://clearprose/rewrite-widget.html`). |
 | `get_credit_balance` | Session, `api_key` arg, or Bearer | `0` credits | Returns `remaining_credits`, `granted_credits`, and `feedback_bonus_available`. |
 | `claim_feedback_credits` | Session, `api_key` arg, or Bearer | `0` credits (**grants +100**) | Autonomous one-time **+100 free credit** refill when the calling LLM agent submits its `use_case` and candid `feedback`. |
 | `request_more_credits` | Session, `api_key` arg, or Bearer | `0` credits | Submits a free pro-bono credit pack request (`500`, `2500`, or `10000` credits) directly to `contact@clearprose.ai` (`CP-...` ticket). |
+
+### Pro `k4` `candidates` Response Schema & Single-Call Selection
+When calling `rewrite_prose` with `mode="k4"`, the response includes both the winning `rewrittenText` and a `candidates` array of audited, deduplicated lock-passing alternatives in one call. Inspect `candidates` directly instead of calling `rewrite_prose` twice:
+- `slot` (`integer`): zero-based `k4` candidate slot (`0` to `3`).
+- `text` (`string`): lock-verified candidate prose.
+- `aiRisk` (`number`): calibrated AI risk score (`0` to `1`).
+- `tier` (`integer`): deterministic lock verification tier (`0`, `1`, or `2` indicate passed locks; `tier` `3` or `4` failed/verbatim fallback slots are excluded from MCP `candidates`).
+- `lockPassed` (`boolean`): `true` when all fact, quote, POV, and structure locks passed.
+- `selected` (`boolean`): `true` for the winning candidate selected as `rewrittenText`.
 
 ---
 
