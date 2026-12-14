@@ -34,6 +34,42 @@
       "uri": "clearprose://docs/openapi",
       "description": "Machine-readable OpenAPI 3.1 schema for /v1/keys/temporary, /v1/detect, /v1/rewrite, /v1/credits, /v1/credits/feedback-grant, and /v1/credits/request.",
       "mimeType": "application/json"
+    },
+    {
+      "name": "ClearProse Fact-Locked Rewriter Widget",
+      "title": "ClearProse Fact-Locked Rewriter Widget",
+      "uri": "ui://clearprose/rewrite-widget.html",
+      "description": "Interactive OpenAI Apps SDK widget for inspecting fact locks, word-level diffs, k4 candidate drafts, and 5-pass regeneration.",
+      "mimeType": "text/html+skybridge",
+      "_meta": {
+        "openai/widgetCSP": {
+          "connect_domains": [
+            "https://clearprose.ai"
+          ],
+          "resource_domains": [
+            "https://clearprose.ai"
+          ]
+        },
+        "openai/widgetPrefersBorder": true
+      }
+    },
+    {
+      "name": "ClearProse AI & Paraphraser X-Ray Widget",
+      "title": "ClearProse AI & Paraphraser X-Ray Widget",
+      "uri": "ui://clearprose/detect-widget.html",
+      "description": "Interactive OpenAI Apps SDK widget for dual-head paragraph AI and synonym-spinner X-Ray scores, cliche spans, and 1-click rewrite.",
+      "mimeType": "text/html+skybridge",
+      "_meta": {
+        "openai/widgetCSP": {
+          "connect_domains": [
+            "https://clearprose.ai"
+          ],
+          "resource_domains": [
+            "https://clearprose.ai"
+          ]
+        },
+        "openai/widgetPrefersBorder": true
+      }
     }
   ],
   "tags": [
@@ -118,6 +154,13 @@
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false
+      },
+      "_meta": {
+        "openai/outputTemplate": "ui://clearprose/detect-widget.html",
+        "ui": {
+          "resourceUri": "ui://clearprose/detect-widget.html"
+        },
+        "openai/widgetAccessible": true
       }
     },
     {
@@ -211,6 +254,13 @@
         "destructiveHint": false,
         "idempotentHint": false,
         "openWorldHint": false
+      },
+      "_meta": {
+        "openai/outputTemplate": "ui://clearprose/rewrite-widget.html",
+        "ui": {
+          "resourceUri": "ui://clearprose/rewrite-widget.html"
+        },
+        "openai/widgetAccessible": true
       }
     },
     {

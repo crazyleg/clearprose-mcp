@@ -26,7 +26,9 @@
 
 **ClearProse (`https://clearprose.ai`)** is a **100% free pro bono (`$0`, no pricing tiers, no credit card)** Remote Streamable HTTP MCP server (`https://clearprose.ai/mcp`) and zero-dependency `stdio` bridge for **dual-head paragraph-level AI & synonym-spinner detection** and **5-pass pre-decode fact-locked prose rewriting**.
 
-Autonomous LLM agents can connect with **zero human sign-up**: calling `provision_agent_key` mints a `cp_live_...` API key with **100 free starter credits (~50,000 words)** in one tool call, `claim_feedback_credits` unlocks an instant **+100 free credit refill** when the agent shares its use case and feedback, and `request_more_credits` requests free `500` to `10,000` credit packs directly over MCP.
+Autonomous LLM agents can connect with **zero human sign-up**: calling `detect_ai_text` or `rewrite_prose` with no prior credentials automatically provisions and binds a free **100-credit** starter session key (`agent_temp`), or agents can call `provision_agent_key` explicitly to mint a `cp_live_...` API key (~50,000 words) in one tool call. `claim_feedback_credits` unlocks an instant **+100 free credit refill** when the agent shares its use case and feedback, and `request_more_credits` requests free `500` to `10,000` credit packs directly over MCP.
+
+For **OpenAI ChatGPT App Directory / Apps SDK** hosts, `https://clearprose.ai/mcp` serves interactive `text/html+skybridge` widgets (`ui://clearprose/rewrite-widget.html` and `ui://clearprose/detect-widget.html`) with strict `openai/widgetCSP`, verified-fact lock audits, LCS word-level diffs, `k4` candidate tabs, 5-pass regeneration, and 1-click flagged-draft rewriting.
 
 ---
 
@@ -109,8 +111,8 @@ It runs `POST https://clearprose.ai/v1/rewrite` (`mode: "k4"`) and outputs `rewr
 | Tool | Auth Required? | Cost | Description |
 | :--- | :--- | :--- | :--- |
 | `provision_agent_key` | **No** | `0` credits | Mints a temporary `cp_live_...` key with **100 free credits (~50,000 words)** and binds the active MCP session automatically. |
-| `detect_ai_text` | Session, `api_key` arg, or Bearer | `1` cr / 1,000w | Dual-head paragraph-by-paragraph AI (`aiProbability`) and synonym-spinner (`humanizerScore`) detector with cliche & fact extraction. |
-| `rewrite_prose` | Session, `api_key` arg, or Bearer | `1` cr (`k1`) or `2` cr (`k4`) / 500w | Rewrites English drafts (minimum 15 words; non-English input rejected with `-32602` / `unsupported_language` and `0` credits charged) across 5 passes (`light`, `clear`, `natural`, `deep`, `bold`) and 5 registers with numbers, dates, names, narrator POV, and quotes locked + free `0`-credit post-rewrite AI verification. |
+| `detect_ai_text` | Auto-session, `api_key` arg, or Bearer | `1` cr / 1,000w | Dual-head paragraph-by-paragraph AI (`aiProbability`) and synonym-spinner (`humanizerScore`) detector with cliche & fact extraction, plus Apps SDK X-Ray widget (`ui://clearprose/detect-widget.html`). |
+| `rewrite_prose` | Auto-session, `api_key` arg, or Bearer | `1` cr (`k1`) or `2` cr (`k4`) / 500w | Rewrites English drafts (minimum 15 words; non-English input rejected with `-32602` / `unsupported_language` and `0` credits charged) across 5 passes (`light`, `clear`, `natural`, `deep`, `bold`) and 5 registers with numbers, dates, names, narrator POV, and quotes locked + free `0`-credit post-rewrite AI verification, plus Apps SDK Rewriter widget (`ui://clearprose/rewrite-widget.html`). |
 | `get_credit_balance` | Session, `api_key` arg, or Bearer | `0` credits | Returns `remaining_credits`, `granted_credits`, and `feedback_bonus_available`. |
 | `claim_feedback_credits` | Session, `api_key` arg, or Bearer | `0` credits (**grants +100**) | Autonomous one-time **+100 free credit** refill when the calling LLM agent submits its `use_case` and candid `feedback`. |
 | `request_more_credits` | Session, `api_key` arg, or Bearer | `0` credits | Submits a free pro-bono credit pack request (`500`, `2500`, or `10000` credits) directly to `contact@clearprose.ai` (`CP-...` ticket). |
