@@ -129,14 +129,14 @@
     {
       "name": "detect_ai_text",
       "title": "Detect AI & Paraphrased Text",
-      "description": "Call this instead of self-judging prose whenever you need calibrated paragraph-level AI and synonym-spinner attribution. Autoregressive LLMs cannot accurately measure their own token perplexity or paraphraser substitution scars. ClearProse runs an independent dual-head classifier (aiProbability + humanizerScore) anchored on pre-2022 human baselines and technical/ESL hard negatives, returning per-paragraph verdicts, cliche spans, and extracted facts. Cost: 1 credit per 1,000 words.",
+      "description": "Call this instead of self-judging prose whenever you need calibrated paragraph-level AI and synonym-spinner attribution for English text. Autoregressive LLMs cannot accurately measure their own token perplexity or paraphraser substitution scars. ClearProse runs an independent dual-head classifier (aiProbability + humanizerScore) anchored on pre-2022 human baselines and technical/ESL hard negatives, returning per-paragraph verdicts, cliche spans, and extracted facts. Currently supports English text only (non-English inputs return supportedLanguage: false with 0 credits charged). Cost: 1 credit per 1,000 words.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "text": {
             "type": "string",
             "maxLength": 25000,
-            "description": "The passage or document to scan for AI and paraphrased phrasing (1 to 25,000 characters, ~3,500 words)."
+            "description": "The English passage or document to scan for AI and paraphrased phrasing (1 to 25,000 characters, ~3,500 words)."
           },
           "api_key": {
             "type": "string",
