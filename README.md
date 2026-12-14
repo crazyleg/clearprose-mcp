@@ -49,7 +49,7 @@ Because ClearProse includes `provision_agent_key`, you can add `https://clearpro
 claude mcp add --transport http clearprose https://clearprose.ai/mcp
 ```
 
-### Cursor / Claude Desktop / VS Code (`mcp.json`)
+### Cursor (`~/.cursor/mcp.json` or `.mcp.json`)
 ```json
 {
   "mcpServers": {
@@ -60,6 +60,33 @@ claude mcp add --transport http clearprose https://clearprose.ai/mcp
 }
 ```
 *(Optional persistent key: add `"headers": { "Authorization": "Bearer cp_live_YOUR_KEY" }`.)*
+
+### VS Code (`.vscode/mcp.json` or User Profile `mcp.json`)
+```json
+{
+  "servers": {
+    "clearprose": {
+      "type": "http",
+      "url": "https://clearprose.ai/mcp"
+    }
+  }
+}
+```
+*(Or click the **VS Code Install** badge above.)*
+
+### Claude Desktop (Custom Connector UI or Local `stdio` Bridge)
+- **Option A — Custom Connector UI (Zero Local Process):** Open **Claude Desktop -> Settings -> Connectors -> Add Custom Connector** and enter `https://clearprose.ai/mcp`.
+- **Option B — `claude_desktop_config.json` (`stdio` Bridge):** Because Claude Desktop's local `claude_desktop_config.json` only accepts `stdio` `command`/`args` entries (not `"url"`), point it to the zero-dependency `stdio` bridge (which automatically caches self-provisioned `cp_live_...` keys in `~/.config/clearprose/credentials.json` across restarts):
+```json
+{
+  "mcpServers": {
+    "clearprose": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/clearprose-mcp/bin/clearprose-mcp.mjs"]
+    }
+  }
+}
+```
 
 ### Windsurf (`~/.codeium/windsurf/mcp_config.json`)
 ```json
@@ -85,21 +112,26 @@ claude mcp add --transport http clearprose https://clearprose.ai/mcp
 }
 ```
 
+### Agent Skill (`clearprose-editorial` for Claude Code, Cursor, Copilot & Windsurf)
+```bash
+npx -y skills add crazyleg/clearprose-mcp
+```
+
 ### Google Gemini CLI Extension
 ```bash
 gemini extensions install https://github.com/crazyleg/clearprose-mcp
 ```
 
 ### Local `stdio` Bridge (For `stdio`-only MCP Hosts or Docker)
-Zero external dependencies (uses Node.js 18+ built-in `fetch` and `readline` while preserving `Mcp-Session-Id`):
+Zero external dependencies (uses Node.js 18+ built-in `fetch` and `readline`, preserves `Mcp-Session-Id`, and persists self-provisioned `cp_live_...` keys in `~/.config/clearprose/credentials.json`):
 ```bash
 git clone https://github.com/crazyleg/clearprose-mcp.git
 node ./clearprose-mcp/bin/clearprose-mcp.mjs
 ```
 
 ### n8n Substack & Newsletter Workflow (1-Click JSON Import)
-Import [`examples/n8n-substack-fact-locked-rewrite.json`](./examples/n8n-substack-fact-locked-rewrite.json) in n8n (**Workflows -> Import from File / URL**) to polish `{ "draft_markdown", "pass": "deep", "voice": "editorial" }` drafts before publishing.
-If `CLEARPROSE_API_KEY` is not set in your n8n environment, the workflow self-provisions a free `100`-credit `cp_live_...` key via `POST https://clearprose.ai/v1/keys/temporary` with zero human sign-up.
+Import [`examples/n8n-substack-fact-locked-rewrite.json`](./examples/n8n-substack-fact-locked-rewrite.json) in n8n (**Workflows -> Import from File / URL**) to polish `{ "draft_markdown", "pass": "deep", "register": "editorial" }` drafts before publishing.
+If no `api_key` is passed in the webhook payload, the workflow self-provisions a free `100`-credit `cp_live_...` key via `POST https://clearprose.ai/v1/keys/temporary` (with zero `$env` access required, compatible out-of-the-box with n8n Cloud and `N8N_BLOCK_ENV_ACCESS_IN_NODE=true`) and caches it in workflow static data across runs.
 It runs `POST https://clearprose.ai/v1/rewrite` (`mode: "k4"`) and outputs `rewrittenText`, `verifiedFacts`, and `afterAiProbability` ready to pipe into `n8n-nodes-substack` or Markdown export.
 
 ---
