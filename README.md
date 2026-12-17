@@ -1,5 +1,7 @@
 # ClearProse MCP Server (`ai.clearprose/clearprose`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-crazyleg-clearprose-mcp-e244549f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-crazyleg-clearprose-mcp-e244549f)
+
 <p align="left">
   <a href="vscode:mcp/install?%7B%22name%22%3A%22clearprose%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fclearprose.ai%2Fmcp%22%7D">
     <img src="https://img.shields.io/badge/VS_Code-Install_ClearProse_MCP-0098FF?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="Install in VS Code" />
