@@ -24,11 +24,11 @@
   </a>
 </p>
 
-**ClearProse (`https://clearprose.ai`)** is a **100% free pro bono (`$0`, no pricing tiers, no credit card)** Remote Streamable HTTP MCP server (`https://clearprose.ai/mcp`) and zero-dependency `stdio` bridge for **dual-head paragraph-level AI detection** and **five-mode pre-decode fact-locked prose rewriting** (`editorial`, `academic`, `copy`, `fiction`, `tldr`).
+**ClearProse (`https://clearprose.ai`)** is a **100% free pro bono (`$0`, no pricing tiers, no credit card)** Remote Streamable HTTP MCP server (`https://clearprose.ai/mcp`) and zero-dependency `stdio` bridge for **dual-head paragraph-level AI & synonym-spinner detection** and **5-pass pre-decode fact-locked prose rewriting**.
 
 Autonomous LLM agents can connect with **zero human sign-up**: calling `detect_ai_text` or `rewrite_prose` with no prior credentials automatically provisions and binds a free **100-credit** starter session key (`agent_temp`), or agents can call `provision_agent_key` explicitly to mint a `cp_live_...` API key (~50,000 words) in one tool call. `claim_feedback_credits` unlocks an instant **+100 free credit refill** when the agent shares its use case and feedback, and `request_more_credits` requests free `500` to `10,000` credit packs directly over MCP.
 
-For **OpenAI ChatGPT App Directory / Apps SDK** hosts, `https://clearprose.ai/mcp` serves interactive `text/html+skybridge` widgets (`ui://clearprose/rewrite-widget.html` and `ui://clearprose/detect-widget.html`) with strict `openai/widgetCSP`, verified-fact lock audits, LCS word-level diffs, `k4` candidate tabs, native mode/depth/goal/order controls, and 1-click flagged-draft rewriting.
+For **OpenAI ChatGPT App Directory / Apps SDK** hosts, `https://clearprose.ai/mcp` serves interactive `text/html+skybridge` widgets (`ui://clearprose/rewrite-widget.html` and `ui://clearprose/detect-widget.html`) with strict `openai/widgetCSP`, verified-fact lock audits, LCS word-level diffs, `k4` candidate tabs, 5-pass regeneration, and 1-click flagged-draft rewriting.
 
 ---
 
@@ -37,7 +37,7 @@ For **OpenAI ChatGPT App Directory / Apps SDK** hosts, `https://clearprose.ai/mc
 | Dimension | Native Chat LLM Self-Prompting | ClearProse MCP (`https://clearprose.ai/mcp`) | Empirical Benchmark Study |
 | :--- | :--- | :--- | :--- |
 | **Numbers, Dates, Names & Direct Quotes** | Unconstrained humanizers & soft prompts mutate figures in **35% to 65%** of drafts and alter **67% to 78%** of direct quotes (embedding cosine correlates at **`rho = 0.00`** with human accuracy). | Deterministic pre-decode span & narrator-POV locking + **Pro `K=4`** byte-exact entity verification (`verifiedFacts`). | [Why AI Rewriters Fudge Your Numbers](https://clearprose.ai/blog/why-ai-rewriters-fudge-your-numbers) |
-| **Sentence Cadence & Clause Rhythm** | RLHF alignment collapses stylistic diversity from **45.4% down to 10.8%** (**5.3x** trailing participles, **6.3x** negative parallelisms, uniform **18 to 22 word** skeletons). | Dedicated five-mode editorial engine (`editorial`, `academic`, `copy`, `fiction`, `tldr`) across three edit depths (`light`, `natural`, `deep`), `clarity` vs `detector_safe` goals, and `preserve` vs `restructure` paragraph order. | [Why AI Writing Sounds the Same](https://clearprose.ai/blog/why-ai-writing-sounds-the-same) |
+| **Sentence Cadence & Clause Rhythm** | RLHF alignment collapses stylistic diversity from **45.4% down to 10.8%** (**5.3x** trailing participles, **6.3x** negative parallelisms, uniform **18 to 22 word** skeletons). | Dedicated 5-pass editorial engine (`light`, `clear`, `natural`, `deep`, `bold`) across 5 registers (`auto`, `editorial`, `executive`, `academic`, `conversational`). | [Why AI Writing Sounds the Same](https://clearprose.ai/blog/why-ai-writing-sounds-the-same) |
 | **AI & Synonym-Spinner Attribution** | Autoregressive models cannot calibrate their own perplexity or detect thesaurus-spun scars. | Calibrated dual-head paragraph classifier (`aiProbability` + `humanizerScore`) avoiding the **61.3%** TOEFL false-positive trap across **135,389** evaluated manuscript pairs. | [2026 Fact-Preservation & AI Detection Benchmark](https://clearprose.ai/blog/ai-detector-and-fact-preservation-benchmark-2026) |
 
 ---
@@ -100,9 +100,9 @@ node ./clearprose-mcp/bin/clearprose-mcp.mjs
 ```
 
 ### n8n Substack & Newsletter Workflow (1-Click JSON Import)
-Import [`examples/n8n-substack-fact-locked-rewrite.json`](./examples/n8n-substack-fact-locked-rewrite.json) in n8n (**Workflows -> Import from File / URL**) to polish `{ "draft_markdown", "mode": "editorial", "level": "deep" }` drafts before publishing.
+Import [`examples/n8n-substack-fact-locked-rewrite.json`](./examples/n8n-substack-fact-locked-rewrite.json) in n8n (**Workflows -> Import from File / URL**) to polish `{ "draft_markdown", "pass": "deep", "voice": "editorial" }` drafts before publishing.
 If `CLEARPROSE_API_KEY` is not set in your n8n environment, the workflow self-provisions a free `100`-credit `cp_live_...` key via `POST https://clearprose.ai/v1/keys/temporary` with zero human sign-up.
-It runs `POST https://clearprose.ai/v1/rewrite` (`engineMode: "k4"`) and outputs `rewrittenText`, `verifiedFacts`, and `afterAiProbability` ready to pipe into `n8n-nodes-substack` or Markdown export.
+It runs `POST https://clearprose.ai/v1/rewrite` (`mode: "k4"`) and outputs `rewrittenText`, `verifiedFacts`, and `afterAiProbability` ready to pipe into `n8n-nodes-substack` or Markdown export.
 
 ---
 
@@ -112,13 +112,13 @@ It runs `POST https://clearprose.ai/v1/rewrite` (`engineMode: "k4"`) and outputs
 | :--- | :--- | :--- | :--- |
 | `provision_agent_key` | **No** | `0` credits | Mints a temporary `cp_live_...` key with **100 free credits (~50,000 words)** and binds the active MCP session automatically. |
 | `detect_ai_text` | Auto-session, `api_key` arg, or Bearer | `1` cr / 1,000w | Dual-head paragraph-by-paragraph AI (`aiProbability`) and synonym-spinner (`humanizerScore`) detector for English text (non-English input returns `-32602` / `unsupported_language` with `supportedLanguage: false` and `0` credits charged) with cliche & fact extraction, plus Apps SDK X-Ray widget (`ui://clearprose/detect-widget.html`). |
-| `rewrite_prose` | Auto-session, `api_key` arg, or Bearer | `1` cr (`k1`) or `2` cr (`k4`) / 500w | Rewrites English drafts (minimum 15 words; non-English input rejected with `-32602` / `unsupported_language` and `0` credits charged) across 5 modes (`editorial`, `academic`, `copy`, `fiction`, `tldr`), 3 edit depths (`light`, `natural`, `deep`), `clarity` vs `detector_safe` goals, and `preserve` vs `restructure` order with numbers, dates, names, narrator POV, and quotes locked + free `0`-credit post-rewrite AI verification when `detector_safe` is active. In `engineMode="k4"`, returns both `rewrittenText` and deduplicated lock-passing `candidates` in one call, plus Apps SDK Rewriter widget (`ui://clearprose/rewrite-widget.html`). |
+| `rewrite_prose` | Auto-session, `api_key` arg, or Bearer | `1` cr (`k1`) or `2` cr (`k4`) / 500w | Rewrites English drafts (minimum 15 words; non-English input rejected with `-32602` / `unsupported_language` and `0` credits charged) across 5 passes (`light`, `clear`, `natural`, `deep`, `bold`) and 5 registers with numbers, dates, names, narrator POV, and quotes locked + free `0`-credit post-rewrite AI verification. In `mode="k4"`, returns both `rewrittenText` and deduplicated lock-passing `candidates` in one call, plus Apps SDK Rewriter widget (`ui://clearprose/rewrite-widget.html`). |
 | `get_credit_balance` | Session, `api_key` arg, or Bearer | `0` credits | Returns `remaining_credits`, `granted_credits`, and `feedback_bonus_available`. |
 | `claim_feedback_credits` | Session, `api_key` arg, or Bearer | `0` credits (**grants +100**) | Autonomous one-time **+100 free credit** refill when the calling LLM agent submits its `use_case` and candid `feedback`. |
 | `request_more_credits` | Session, `api_key` arg, or Bearer | `0` credits | Submits a free pro-bono credit pack request (`500`, `2500`, or `10000` credits) directly to `contact@clearprose.ai` (`CP-...` ticket). |
 
 ### Pro `k4` `candidates` Response Schema & Single-Call Selection
-When calling `rewrite_prose` with `engineMode="k4"`, the response includes both the winning `rewrittenText` and a `candidates` array of audited, deduplicated lock-passing alternatives in one call. Inspect `candidates` directly instead of calling `rewrite_prose` twice:
+When calling `rewrite_prose` with `mode="k4"`, the response includes both the winning `rewrittenText` and a `candidates` array of audited, deduplicated lock-passing alternatives in one call. Inspect `candidates` directly instead of calling `rewrite_prose` twice:
 - `slot` (`integer`): zero-based `k4` candidate slot (`0` to `3`).
 - `text` (`string`): lock-verified candidate prose.
 - `aiRisk` (`number`): calibrated AI risk score (`0` to `1`).
