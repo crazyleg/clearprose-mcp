@@ -203,10 +203,11 @@
               "editorial",
               "executive",
               "academic",
-              "conversational"
+              "conversational",
+              "fiction"
             ],
             "default": "auto",
-            "description": "Target editorial register (auto, editorial, executive, academic, conversational)."
+            "description": "Target editorial register (auto, editorial, executive, academic, conversational, fiction)."
           },
           "format": {
             "type": "string",
@@ -214,10 +215,11 @@
               "auto",
               "prose",
               "structured",
-              "social"
+              "social",
+              "tldr"
             ],
             "default": "auto",
-            "description": "Structural layout constraint (auto, prose, structured, social)."
+            "description": "Structural layout constraint (auto, prose, structured, social, tldr for concise executive BLUF summaries)."
           },
           "pov": {
             "type": "string",
@@ -225,8 +227,10 @@
               "auto",
               "first_singular",
               "first_plural",
+              "second",
               "second_direct",
-              "third_impersonal"
+              "third_impersonal",
+              "narrative_mixed"
             ],
             "default": "auto",
             "description": "Narrative point-of-view lock (default auto preserves source narrator POV)."
@@ -284,7 +288,15 @@
           },
           "afterHumanizerScore": {
             "type": "number",
-            "description": "Post-rewrite synonym-spinner / paraphraser signal (0 to 1)."
+            "description": "Post-rewrite modern or post-edited AI phrasing signal (0 to 1)."
+          },
+          "w_d_active": {
+            "type": "boolean",
+            "description": "Whether detector optimization and post-rewrite AI scoring were active (false for Fiction, TL;DR, Clear, and Academic Light clarity passes)."
+          },
+          "detectorSkipped": {
+            "type": "boolean",
+            "description": "True when post-rewrite AI scoring was skipped because the pass prioritizes voice or summary fidelity."
           },
           "factsVerified": {
             "type": "array",

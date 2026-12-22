@@ -158,6 +158,19 @@ test('clearprose-mcp/lhm.plugin.json rewrite_prose outputSchema documents k4 can
     ['aiRisk', 'lockPassed', 'selected', 'slot', 'text', 'tier']
   );
   assert.equal(candSchema.items.additionalProperties, false);
+  assert.ok(rwTool.inputSchema.properties.register.enum.includes('fiction'));
+  assert.ok(rwTool.inputSchema.properties.format.enum.includes('tldr'));
+  assert.ok(rwTool.inputSchema.properties.pov.enum.includes('second'));
+  assert.ok(rwTool.inputSchema.properties.pov.enum.includes('narrative_mixed'));
+  assert.ok(rwTool.outputSchema?.properties?.w_d_active);
+  assert.ok(rwTool.outputSchema?.properties?.detectorSkipped);
   assert.equal(lhmRaw.includes('\u2014'), false);
   assert.equal(lhmRaw.includes(' \u2013 '), false);
+
+  const serverJsonRaw = await fs.readFile(path.resolve(__dirname, '../server.json'), 'utf8');
+  const serverJson = JSON.parse(serverJsonRaw);
+  assert.ok(serverJson.description.includes('Fiction'));
+  assert.ok(serverJson.description.includes('TL;DR'));
+  assert.doesNotMatch(serverJson.description, /spinner/i);
+  assert.equal(serverJsonRaw.includes('\u2014'), false);
 });
