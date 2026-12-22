@@ -108,7 +108,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ text: ($node['Trigger'].json.body?.draft_markdown ?? $node['Trigger'].json.draft_markdown ?? 'In today\\'s rapidly evolving AI landscape, our Q4 Substack subscriber base grew 42.8% to 18,450 readers with $9,200 in recurring pledges.'), mode: 'k4', pass: ($node['Trigger'].json.body?.pass ?? $node['Trigger'].json.pass ?? 'deep'), register: ($node['Trigger'].json.body?.voice ?? $node['Trigger'].json.voice ?? 'editorial'), voice: ($node['Trigger'].json.body?.voice ?? $node['Trigger'].json.voice ?? 'editorial') }) }}",
+        "jsonBody": "={{ JSON.stringify({ text: ($node['Trigger'].json.body?.draft_markdown ?? $node['Trigger'].json.draft_markdown ?? 'In today\\'s rapidly evolving AI landscape, our Q4 Substack subscriber base grew 42.8% to 18,450 readers with $9,200 in recurring pledges.'), mode: ($node['Trigger'].json.body?.mode ?? $node['Trigger'].json.mode ?? 'editorial'), level: ($node['Trigger'].json.body?.level ?? $node['Trigger'].json.level ?? 'deep'), goal: ($node['Trigger'].json.body?.goal ?? $node['Trigger'].json.goal ?? 'detector_safe'), order: ($node['Trigger'].json.body?.order ?? $node['Trigger'].json.order ?? 'preserve'), engineMode: 'k4' }) }}",
         "options": {}
       },
       "id": "b1f4c7a0-1005-4c9a-9f11-000000000005",
@@ -225,8 +225,8 @@
       {
         "json": {
           "draft_markdown": "In today's rapidly evolving AI landscape, it is worth noting that our Q4 Substack subscriber base delved into new verticals, growing 42.8% to 18,450 readers and generating $9,200 in recurring pledges.",
-          "pass": "deep",
-          "voice": "editorial"
+          "mode": "editorial",
+          "level": "deep"
         }
       }
     ]

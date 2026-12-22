@@ -141,15 +141,38 @@ test('clearprose-mcp stdio bridge preserves Mcp-Session-Id for zero-signup provi
   }
 });
 
-test('clearprose-mcp/lhm.plugin.json rewrite_prose outputSchema documents k4 candidates and single-call selection', async () => {
+test('clearprose-mcp/lhm.plugin.json rewrite_prose inputSchema & outputSchema expose native V8 controls and k4 candidates', async () => {
   const lhmRaw = await fs.readFile(path.resolve(__dirname, '../lhm.plugin.json'), 'utf8');
   const lhm = JSON.parse(lhmRaw);
   const rwTool = lhm.tools.find((t) => t.name === 'rewrite_prose');
   assert.ok(rwTool);
   assert.match(rwTool.description, /candidates/);
   assert.match(rwTool.description, /calling rewrite_prose twice/i);
-  assert.match(rwTool.inputSchema.properties.mode.description, /candidates/);
-  assert.match(rwTool.inputSchema.properties.mode.description, /call rewrite_prose twice/i);
+  assert.match(rwTool.inputSchema.properties.engineMode.description, /candidates/);
+  assert.match(rwTool.inputSchema.properties.engineMode.description, /calling [`]?rewrite_prose[`]? twice/i);
+
+  // Only clean native V8 parameters exposed in public MCP schema
+  const inputProps = rwTool.inputSchema.properties;
+  assert.deepEqual(
+    Object.keys(inputProps).sort(),
+    ['api_key', 'engineMode', 'goal', 'level', 'mode', 'order', 'pinnedTerms', 'pov', 'text']
+  );
+  assert.deepEqual(inputProps.mode.enum, ['editorial', 'academic', 'copy', 'fiction', 'tldr']);
+  assert.deepEqual(inputProps.level.enum, ['light', 'natural', 'deep']);
+  assert.deepEqual(inputProps.goal.enum, ['clarity', 'detector_safe']);
+  assert.deepEqual(inputProps.order.enum, ['preserve', 'restructure']);
+  assert.deepEqual(inputProps.engineMode.enum, ['k1', 'k4']);
+  assert.deepEqual(inputProps.pov.enum, [
+    'auto',
+    'first_singular',
+    'first_plural',
+    'second',
+    'third_impersonal',
+    'narrative_mixed',
+  ]);
+  assert.equal(inputProps.pass, undefined);
+  assert.equal(inputProps.register, undefined);
+  assert.equal(inputProps.format, undefined);
 
   const candSchema = rwTool.outputSchema?.properties?.candidates;
   assert.equal(candSchema?.type, 'array');
@@ -158,10 +181,11 @@ test('clearprose-mcp/lhm.plugin.json rewrite_prose outputSchema documents k4 can
     ['aiRisk', 'lockPassed', 'selected', 'slot', 'text', 'tier']
   );
   assert.equal(candSchema.items.additionalProperties, false);
-  assert.ok(rwTool.inputSchema.properties.register.enum.includes('fiction'));
-  assert.ok(rwTool.inputSchema.properties.format.enum.includes('tldr'));
-  assert.ok(rwTool.inputSchema.properties.pov.enum.includes('second'));
-  assert.ok(rwTool.inputSchema.properties.pov.enum.includes('narrative_mixed'));
+  assert.deepEqual(rwTool.outputSchema?.properties?.mode?.enum, ['editorial', 'academic', 'copy', 'fiction', 'tldr']);
+  assert.deepEqual(rwTool.outputSchema?.properties?.level?.enum, ['light', 'natural', 'deep']);
+  assert.deepEqual(rwTool.outputSchema?.properties?.goal?.enum, ['clarity', 'detector_safe']);
+  assert.deepEqual(rwTool.outputSchema?.properties?.order?.enum, ['preserve', 'restructure']);
+  assert.deepEqual(rwTool.outputSchema?.properties?.engineMode?.enum, ['k1', 'k4']);
   assert.ok(rwTool.outputSchema?.properties?.w_d_active);
   assert.ok(rwTool.outputSchema?.properties?.detectorSkipped);
   assert.equal(lhmRaw.includes('\u2014'), false);
